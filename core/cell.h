@@ -4,9 +4,9 @@
 
 class Cell {
     private:
-        bool cellState;
+        bool cellState; // true for alive, false for dead
     public:
-        Cell(bool state) : cellState(state) {}
+        Cell(bool state = false) : cellState(state) {}
 
         bool getState(){
             return cellState;
