@@ -3,6 +3,11 @@
 using namespace std;
 
 
+Grid::Grid(string filePath){
+    // tu mets l'intérieur de ton parseur 
+}
+
+
 Cell*** Grid::getGrid(){
     return grid;
 }
