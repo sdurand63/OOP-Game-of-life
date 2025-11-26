@@ -8,6 +8,7 @@ void Parser(std::string filePath){
     int actualLine = 0;
     int actualCol = 0;
     char c;
+    Cell*** grid = nullptr;
     
     std::ifstream file(filePath);
     std::string line;
@@ -51,7 +52,7 @@ void Parser(std::string filePath){
         else {
         for (int i = 0; i < line.size(); i++){
             if (c == 1){
-                grid[actualLine][actualCol] = Cell.setState(true);
+                grid[actualLine][actualCol]->setState(true);
                 actualCol += 1;
             }
             else if (c == 0){
