@@ -3,9 +3,7 @@
 using namespace std;
 
 
-Grid::Grid(string filePath){
-    // tu mets l'intérieur de ton parseur 
-}
+Grid::Grid(){} //à corriger
 
 
 Cell*** Grid::getGrid(){

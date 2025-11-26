@@ -1,14 +1,17 @@
 #include <fstream>
 #include <vector>
 #include <string>
-#include "../core/cell.h"
+#include "cell.h"
+#include "grid.h"
+//Obstacle non géré pour l'instant
 
-void Parser(std::string filePath){
-    int width, height; //a enlever
+
+Grid Parser(std::string filePath){
+    int width, height;
     int actualLine = 0;
     int actualCol = 0;
     char c;
-    Cell*** grid = nullptr;
+    Cell*** grid0 = nullptr;
     
     std::ifstream file(filePath);
     std::string line;
@@ -38,11 +41,11 @@ void Parser(std::string filePath){
             height = std::stoi(linetext);
 
             actualLine += 1;
-            Cell*** grid = new Cell**[height];
+            grid0 = new Cell**[height];
             for (int l = 0; l < height; ++l) {
-                grid[l] = new Cell*[width];
+                grid0[l] = new Cell*[width];
                 for (int c = 0; c < width; ++c) {
-                    grid[l][c] = new Cell();
+                    grid0[l][c] = new Cell();
                 }
             }
             
@@ -51,19 +54,21 @@ void Parser(std::string filePath){
 
         else {
         for (int i = 0; i < line.size(); i++){
-            if (c == 1){
-                grid[actualLine][actualCol]->setState(true);
+            c = line[i];
+            if (c == '1'){  //Cell alive
+                grid0[actualLine-1][actualCol]->setState(true); 
                 actualCol += 1;
             }
-            else if (c == 0){
+            else if (c == '0'){ //Cell dead
                 actualCol += 1;
             }
     }
+    actualLine += 1;
+    actualCol = 0;
 }
-actualLine += 1;
-actualCol = 0;
         }
-
+    Grid OriginalGrid(height, width, grid0);
+    return OriginalGrid;
 }
 
 
