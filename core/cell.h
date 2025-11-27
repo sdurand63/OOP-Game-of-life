@@ -6,7 +6,7 @@ class Cell {
         bool cellState; // true for alive, false for dead
         bool obstacle;  // true if the cell is an obstacle
     public:
-        Cell(bool state=false, bool ob=false) : cellState(state),obstacle(ob) {}
+        Cell() : cellState(0),obstacle(0) {}
 
         bool getState(){
             return cellState;
