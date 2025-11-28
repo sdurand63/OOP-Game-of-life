@@ -4,7 +4,7 @@
 #include "cell.h"
 #include "grid.h"
 
-
+ 
 Grid::Grid(string filePath){
     int actualLine = 0;
     int actualCol = 0;
