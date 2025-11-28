@@ -4,7 +4,7 @@
 
 class Game{
 public:
-    void calculerCell(int x, int y);
+    void calculerCell(Grid grid2, int x, int y);
 };
 
 
