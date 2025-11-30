@@ -5,17 +5,38 @@ classDiagram
     Grid o-- Cell
 
     class Cell{
-        # bool cellState
-        
+        # cellState : bool
+
+        + Cell(bool)
+
+        + getState() bool
+        + setState(bool) void
+        + virtual isObstacle() bool
     }
+
     class NormalCell{
-
+        + NormalCell()
+        + isObstacle() bool
     }
+
     class Obstacle{
-
+        + Obstacle()
+        + isObstacle() bool
     }
-    class Grid{
 
+    class Grid{
+        - height : int
+        - width : int 
+        - grid : Cell***
+
+        + Grid(string)
+        + Grid(Grid)
+
+        + getGrid() Cell***
+        + getCellGrid(int, int) : Cell*
+        + setGrid(Cell***) : void
+        + setCellGrid(int, int, bool) : void
+        + calculerGrid(Grid)
     }
 
 ```

@@ -1,6 +1,7 @@
 #include <fstream>
 #include <vector>
-#include <string>
+#include <iostream>
+using namespace std;
 #include "cell.h"
 #include "grid.h"
 
@@ -17,8 +18,8 @@ Grid::Grid(string filePath){
     while (std::getline(file, line)){
 
         if (actualLine == 0) {
-            std::string linetext;
-            std::string columntext;
+            string linetext;
+            string columntext;
             bool readingline = true;
             for (int i = 0; i < line.size(); i++){
                 char c = line[i];
@@ -34,8 +35,8 @@ Grid::Grid(string filePath){
                     }
                 }
             }
-            width = std::stoi(columntext);
-            height = std::stoi(linetext);
+            width = stoi(columntext);
+            height = stoi(linetext);
 
             actualLine += 1;
             grid = new Cell**[height];
@@ -88,6 +89,40 @@ void Grid::setGrid(Cell*** G){
     grid = G;
 }
 
-void Grid::setCellGrid(int x, int y,int newState){
+void Grid::setCellGrid(int x, int y,bool newState){
     grid[x][y]->setState(newState);
+}
+
+void Grid::calculerGrid(Grid grid2){
+    int cpt;
+    bool state;
+    for (int x=0 ; x<height ; x++){
+        for (int y=0 ; x<width ; x++){
+            if (getCellGrid(x,y)->isObstacle()){
+                continue;
+            }
+            else {
+                cpt=0;
+                for (int i=-1 ; i<2 ; i++){
+                    for (int j=-1 ; j<2 ; j++){
+                        if (getCellGrid(x+i, y+j)->getState() == 1){
+                            cpt++;
+                        }
+                    }
+                }
+
+                state = grid2.getCellGrid(x,y)->getState();
+                if (state == 0 && cpt == 3){
+                    grid2.setCellGrid(x, y,1);
+                }
+                else if (state == 1 && cpt != 2 && cpt !=3){
+                    grid2.setCellGrid(x, y,0);
+                }
+                else {
+                    continue;
+                }
+            }
+        }
+    }
+   
 }
