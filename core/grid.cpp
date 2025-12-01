@@ -111,7 +111,7 @@ void Grid::calculerGrid(Grid grid2){
                     }
                 }
 
-                state = grid2.getCellGrid(x,y)->getState();
+                state = getCellGrid(x,y)->getState();
                 if (state == 0 && cpt == 3){
                     grid2.setCellGrid(x, y,1);
                 }
