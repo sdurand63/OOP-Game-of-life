@@ -33,10 +33,20 @@ classDiagram
         + Grid(Grid)
 
         + getGrid() Cell***
-        + getCellGrid(int, int) : Cell*
-        + setGrid(Cell***) : void
-        + setCellGrid(int, int, bool) : void
+        + getCellGrid(int, int) Cell*
+        + setGrid(Cell***) void
+        + setCellGrid(int, int, bool) void
         + calculerGrid(Grid)
+    }
+
+    class Game{
+        - filepath : string
+        - iterations : int
+
+        + Game()
+        + getIterations() int
+        + getFilepath() string
+        + run() void
     }
 
 ```

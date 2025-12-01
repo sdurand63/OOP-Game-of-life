@@ -12,7 +12,7 @@ string Game::getFilepath(){
 
 void Game::run(){
     Grid grid1(filepath);
-    Grid grid2 = grid1;
+    Grid grid2(grid1);
 
     for (int i = 0; i < iterations; i++){
         grid1.calculerGrid(grid2);
