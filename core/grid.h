@@ -16,6 +16,8 @@ public:
     Cell* getCellGrid(int x, int y);
     void setGrid(Cell*** G);
     void setCellGrid(int x, int y, bool newState);
+    int getHeight();
+    int getWidth();
     void calculerGrid(Grid grid2);
     
 };

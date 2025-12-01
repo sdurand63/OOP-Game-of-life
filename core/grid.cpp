@@ -93,6 +93,15 @@ void Grid::setCellGrid(int x, int y,bool newState){
     grid[x][y]->setState(newState);
 }
 
+int Grid::getHeight(){
+    return height;
+}
+
+int Grid::getWidth(){
+    return width;
+}
+
+
 void Grid::calculerGrid(Grid grid2){
     int cpt;
     bool state;
