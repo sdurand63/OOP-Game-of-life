@@ -1,0 +1,81 @@
+#ifndef GUI_H
+#define GUI_H
+#include <vector>
+#include <SFML/Graphics.hpp>
+#include "../core/grid.h"
+
+
+class GUI {
+    private:
+        int cellSize;
+        int gridWidth;
+        int gridHeight;
+        std::vector<std::vector<int>> gridDisplay;
+
+    
+    public:
+        GUI(int cellSize, int gridWidth, int gridHeight):
+            cellSize(cellSize), gridWidth(gridWidth), gridHeight(gridHeight) {}
+
+
+        void initializeGrid(Grid &Grid) {
+            gridDisplay.resize(gridWidth, std::vector<int>(gridHeight, 0));
+        for (int x = 0; x < gridWidth; ++x) {
+                for (int y = 0; y < gridHeight; ++y) {
+                    if (!Grid.getCellGrid(x,y)->isObstacle()) {
+                        if (Grid.getCellGrid(x,y)->getState() == 1) {
+                            gridDisplay[x][y] = 1;
+                        } else {
+                            gridDisplay[x][y] = 0;
+                        }
+                    }
+                    else {
+                        if (Grid.getCellGrid(x,y)->getState() == 1) {
+                            gridDisplay[x][y] = 3; // Obstacle alive
+                        } else {
+                            gridDisplay[x][y] = 2; // Obstacle dead
+                        }
+                    }
+                }
+            }
+        }
+
+void renderGrid(sf::RenderWindow &window) {
+            int x, y;
+            
+            window.clear();
+            sf::RectangleShape cell(sf::Vector2f(cellSize - 1.0f, cellSize - 1.0f));
+            for (x = 0; x < gridWidth; ++x) {
+                for (y = 0; y < gridHeight; ++y) {
+                    cell.setPosition(x * cellSize, y * cellSize);
+                    switch (gridDisplay[x][y]) {
+                        case 0:
+                            cell.setFillColor(sf::Color::White); // White for dead cell
+                            window.draw(cell);
+                            break;
+                        case 1:
+                            cell.setFillColor(sf::Color::Black); // Black for alive cell
+                            window.draw(cell);
+                            break;
+                        case 2: // Obstacle dead
+                            cell.setFillColor(sf::Color(255, 253, 105)); //Light yellow for dead obstacle
+                            window.draw(cell);
+                            break;
+                        case 3: // Obstacle alive
+                            cell.setFillColor(sf::Color(0, 37, 77)); // Dark blue for alive obstacle
+                            window.draw(cell);
+                            break;
+                    }
+                }
+            }
+            window.display();
+        }
+
+};
+
+
+
+
+
+
+#endif
