@@ -47,15 +47,24 @@ void renderGrid(sf::RenderWindow &window) {
             sf::RectangleShape cell(sf::Vector2f(cellSize - 1.0f, cellSize - 1.0f));
             for (x = 0; x < gridWidth; ++x) {
                 for (y = 0; y < gridHeight; ++y) {
-                    if (gridDisplay[x][y] == 1) {
-                        cell.setFillColor(sf::Color::White);
-                        cell.setPosition(x * cellSize, y * cellSize);
-                        window.draw(cell);
-                    }
-                    else if (gridDisplay[x][y] == 3) {
-                        cell.setFillColor(sf::Color::Red);
-                        cell.setPosition(x * cellSize, y * cellSize);
-                        window.draw(cell);
+                    cell.setPosition(x * cellSize, y * cellSize);
+                    switch (gridDisplay[x][y]) {
+                        case 0:
+                            cell.setFillColor(sf::Color::White); // White for dead cell
+                            window.draw(cell);
+                            break;
+                        case 1:
+                            cell.setFillColor(sf::Color::Black); // Black for alive cell
+                            window.draw(cell);
+                            break;
+                        case 2: // Obstacle dead
+                            cell.setFillColor(sf::Color(255, 253, 105)); //Light yellow for dead obstacle
+                            window.draw(cell);
+                            break;
+                        case 3: // Obstacle alive
+                            cell.setFillColor(sf::Color(0, 37, 77)); // Dark blue for alive obstacle
+                            window.draw(cell);
+                            break;
                     }
                 }
             }
