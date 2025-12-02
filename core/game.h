@@ -1,6 +1,5 @@
 #pragma once
 #include <iostream>
-#include <vector>
 #include "grid.h"
 using namespace std;
 
@@ -8,6 +7,7 @@ class Game{
 private:
     string filepath;
     int iterations;
+    Cell*** lastGrid;
 public:
     Game(){
         cout << "Rentrer le chemin du fichier de la grille initiale : ";
@@ -19,6 +19,7 @@ public:
 
     int getIterations();
     string getFilepath();
+    Cell*** getLastGrid();
 
     void run();    
 
