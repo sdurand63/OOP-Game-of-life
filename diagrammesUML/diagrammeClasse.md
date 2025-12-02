@@ -39,4 +39,18 @@ classDiagram
         + calculerGrid(Grid)
     }
 
+    class Game{
+        - filepath : string
+        - iterations : int
+
+        + Game()
+        + getIteration() : int
+        + getFilepath() : string
+        + run() : void
+    }
+
+    class Rule{
+        
+    }
+
 ```
