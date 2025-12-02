@@ -3,6 +3,7 @@ classDiagram
     Cell <|-- NormalCell
     Cell <|-- Obstacle
     Grid o-- Cell
+    Game o-- Grid
 
     class Cell{
         # cellState : bool
@@ -33,24 +34,28 @@ classDiagram
         + Grid(Grid)
 
         + getGrid() Cell***
-        + getCellGrid(int, int) : Cell*
-        + setGrid(Cell***) : void
-        + setCellGrid(int, int, bool) : void
-        + calculerGrid(Grid)
+        + getCellGrid(int, int) Cell*
+        + setGrid(Cell***) void
+        + setCellGrid(int, int, bool) void
+        + calculerGrid(Grid) void
     }
 
     class Game{
         - filepath : string
         - iterations : int
+        - lastGrid : Cell***
 
         + Game()
-        + getIteration() : int
-        + getFilepath() : string
-        + run() : void
+        + getIteration() int
+        + getFilepath() string
+        + run() void
     }
 
     class Rule{
-        
+        + description : string
+
+        + getDescription() string
+        + calculateState(int aliveCellNearby, bool state) bool
     }
 
 ```
