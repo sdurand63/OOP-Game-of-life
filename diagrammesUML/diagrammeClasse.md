@@ -3,7 +3,10 @@ classDiagram
     Cell <|-- NormalCell
     Cell <|-- Obstacle
     Grid o-- Cell
+    Grid o-- Rule
     Game o-- Grid
+    Rule <|-- Standard
+    Rule <|-- EasyMode
 
     class Cell{
         # cellState : bool
@@ -29,6 +32,7 @@ classDiagram
         - height : int
         - width : int 
         - grid : Cell***
+        - rule : Rule*
 
         + Grid(string)
         + Grid(Grid)
@@ -52,10 +56,25 @@ classDiagram
     }
 
     class Rule{
-        + description : string
+        + virtual getName() string
+        + virtual getDescription() string
+        + virtual applyRule(int, bool) bool
+    }
 
+    class Standard{
+        + getName() string
         + getDescription() string
-        + calculateState(int aliveCellNearby, bool state) bool
+        + applyRule(int, bool)
+    }
+
+    class EasyMode{
+        + getName() string
+        + getDescription() string
+        + applyRule(int, bool)
+    }
+
+    class Files{
+        
     }
 
 ```
