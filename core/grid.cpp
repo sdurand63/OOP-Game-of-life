@@ -4,6 +4,7 @@
 using namespace std;
 #include "cell.h"
 #include "grid.h"
+#include "rule.h"
 
  
 Grid::Grid(string filePath){
@@ -74,6 +75,23 @@ Grid::Grid(string filePath){
             currentCol = 0;
         }
     }
+    cout << "Grille chargee avec succes !" << endl;
+
+    cout << "Avec quelle regle voulez-vous jouer ?" << endl;
+    cout << "1. Classique - 2. EasyMode : ";
+    int ruleChoice;
+    cin >> ruleChoice;
+    switch (ruleChoice){
+        case 1:
+            rule = new Standard();
+            break;
+        case 2:
+            rule = new EasyMode();
+            break;
+        default:
+            rule = new Standard();
+            break;
+    }
 }
 
 
@@ -122,11 +140,8 @@ void Grid::calculerGrid(Grid grid2){
                 }
 
                 state = getCellGrid(line,col)->getState();
-                if (state == 0 && cpt == 3){
-                    grid2.setCellGrid(line,col,1);
-                }
-                else if (state == 1 && cpt != 2 && cpt !=3){
-                    grid2.setCellGrid(line, col,0);
+                if (rule->applyRule(cpt, state)){
+                    grid2.setCellGrid(line,col, !state);
                 }
                 else {
                     continue;
