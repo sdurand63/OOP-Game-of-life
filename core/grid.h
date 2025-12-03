@@ -1,5 +1,6 @@
 #pragma once
 #include "cell.h"
+#include "rule.h"
 #include <string>
 using namespace std;
 
@@ -8,6 +9,7 @@ private:
     int height;
     int width;
     Cell*** grid;
+    Rule* rule;
 
 public:
     Grid(string filePath);
