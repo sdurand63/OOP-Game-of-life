@@ -8,7 +8,7 @@ using namespace std;
 int main(){
     
     cout << "Bienvenue dans le jeu de la vie !" << endl;
-    Game Game1();
+    Game Game1;
 
     Game1.run();
 
