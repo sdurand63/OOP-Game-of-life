@@ -67,7 +67,7 @@ Grid::Grid(string filePath){
                         grid[currentLine-1][currentCol] = new Obstacle(true);
                         break;
                     default:
-                        break;
+                        continue;
                 }
                 currentCol += 1;
             }
