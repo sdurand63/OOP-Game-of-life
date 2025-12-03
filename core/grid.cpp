@@ -78,7 +78,7 @@ Grid::Grid(string filePath){
     cout << "Grille chargee avec succes !" << endl;
 
     cout << "Avec quelle regle voulez-vous jouer ?" << endl;
-    cout << "1. Classique" << endl;
+    cout << "1. Classique - 2. EasyMode : ";
     int ruleChoice;
     cin >> ruleChoice;
     switch (ruleChoice){
