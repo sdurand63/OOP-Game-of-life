@@ -13,6 +13,8 @@ private:
 
 public:
     Grid(string filePath);
+    Grid(int h, int w);
+    Grid(Grid& other);
 
     Cell*** getGrid();
     Cell* getCellGrid(int x, int y);
@@ -20,6 +22,7 @@ public:
     void setCellGrid(int x, int y, bool newState);
     int getHeight();
     int getWidth();
+    Rule* getRule();
     void calculerGrid(Grid grid2);
     
 };

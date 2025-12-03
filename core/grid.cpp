@@ -94,6 +94,43 @@ Grid::Grid(string filePath){
     }
 }
 
+Grid::Grid(int h, int w){
+    height = h;
+    width = w;
+    grid = new Cell**[height];
+    for (int l = 0; l < height; ++l) {
+        grid[l] = new Cell*[width];
+        for (int c = 0; c < width; ++c) {
+            grid[l][c] = new NormalCell();
+        }
+    }
+    cout << "Grille generee avec succes !" << endl;
+
+    cout << "Avec quelle regle voulez-vous jouer ?" << endl;
+    cout << "1. Classique - 2. EasyMode : ";
+    int ruleChoice;
+    cin >> ruleChoice;
+    switch (ruleChoice){
+        case 1:
+            rule = new Standard();
+            break;
+        case 2:
+            rule = new EasyMode();
+            break;
+        default:
+            rule = new Standard();
+            break;
+    }
+}
+
+Grid::Grid(Grid& other){
+    grid = other.getGrid();
+    height = other.getHeight();
+    width = other.getWidth();
+    rule = other.getRule();
+    cout << "Grille copiee avec succes !" << endl;
+}
+
 
 Cell*** Grid::getGrid(){
     return grid;
@@ -117,6 +154,10 @@ int Grid::getHeight(){
 
 int Grid::getWidth(){
     return width;
+}
+
+Rule* Grid::getRule(){
+    return rule;
 }
 
 
