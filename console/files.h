@@ -1,6 +1,6 @@
 #pragma once
 #include <vector>
-#include "grid.h"
+#include "../core/grid.h"
 #include <string>
 #include <iomanip>
 #include <chrono>
