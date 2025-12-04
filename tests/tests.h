@@ -1,6 +1,10 @@
 #pragma once
 #include <iostream>
+#include "../core/grid.h"
 using namespace std; 
+
+class Grid;
+class Cell;
 
 template <typename T>
 class Test{
@@ -21,7 +25,25 @@ public:
     static void ASSERT_EQ(T val1, T val2, string testName) {
         printResult((val1) == (val2), testName); 
     }
-    
+
+    static bool compareGrid(Grid& g1, Grid& g2){
+        if (g1.getHeight() != g2.getHeight() || g1.getWidth() != g2.getWidth()) {
+            return false;
+        }
+        
+        for (int i = 0; i < g1.getHeight(); i++) {
+            for (int j = 0; j < g1.getWidth(); j++) {
+                Cell* c1 = g1.getCellGrid(i, j);
+                Cell* c2 = g2.getCellGrid(i, j);
+                
+                if (c1->getState() != c2->getState() || 
+                    c1->isObstacle() != c2->isObstacle()) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
 
 }; 
 

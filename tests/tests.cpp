@@ -1,33 +1,48 @@
 #include "tests.h"
 #include "../core/grid.h"
+#include "../core/cell.h"
+#include "../core/rule.h"
 #include <iostream>
 using namespace std;
 
-bool comparerGrid(Grid& g1, Grid& g2) {
-    if (g1.getHeight() != g2.getHeight() || g1.getWidth() != g2.getWidth()) {
-        return false;
-    }
-    
-    for (int i = 0; i < g1.getHeight(); i++) {
-        for (int j = 0; j < g1.getWidth(); j++) {
-            Cell* c1 = g1.getCellGrid(i, j);
-            Cell* c2 = g2.getCellGrid(i, j);
-            
-            if (c1->getState() != c2->getState() || 
-                c1->isObstacle() != c2->isObstacle()) {
-                return false;
-            }
-        }
-    }
-    return true;
-}
+
 
 int main() {
+    cout << "===== Debut des tests =====\n" << endl;
+
+
     // Tests methodes Cell
+    cout << "----- Tests Cell -----" << endl;
+
+    // Tests getters/setters Cell
     NormalCell cell1(false);
     Obstacle obstacle1(false);
+    Test<bool>::ASSERT_EQ(cell1.getState(), false, "Test NormalCell getState()");
+    Test<bool>::ASSERT_EQ(obstacle1.getState(), false, "Test Obstacle getState()");
+    cell1.setState(true);
+    obstacle1.setState(true);
+    Test<bool>::ASSERT_EQ(cell1.getState(), true, "Test NormalCell setState()");
+    Test<bool>::ASSERT_EQ(obstacle1.getState(), false, "Test Obstacle setState() should not change state");
+
+    // Tests isObstacle()
     Test<bool>::ASSERT_EQ(cell1.isObstacle(), false, "Test NormalCell isObstacle()");
     Test<bool>::ASSERT_EQ(obstacle1.isObstacle(), true, "Test Obstacle isObstacle()");
+
+    // Tests methodes Rule
+    cout << "\n----- Tests Rule -----" << endl;
+    Standard standardRule;
+    EasyMode easyModeRule;
+    Test<bool>::ASSERT_EQ(standardRule.applyRule(2, true), false, "Test Standard Rule applyRule() alive with 2 neighbors");
+    Test<bool>::ASSERT_EQ(standardRule.applyRule(3, false), true, "Test Standard Rule applyRule() birth with 3 neighbors");
+    Test<bool>::ASSERT_EQ(easyModeRule.applyRule(5, true), false, "Test EasyMode Rule applyRule() alive with 5 neighbors");
+    Test<bool>::ASSERT_EQ(easyModeRule.applyRule(3, false), true, "Test EasyMode Rule applyRule() birth with 3 neighbors");
+    Test<string>::ASSERT_EQ(standardRule.getRuleName(), "Standard", "Test Standard Rule getRuleName()");
+    Test<string>::ASSERT_EQ(standardRule.getDescription(), "B3S23", "Test Standard Rule getDescription()");
+    Test<string>::ASSERT_EQ(easyModeRule.getRuleName(), "EasyMode", "Test EasyMode Rule getRuleName()");
+    Test<string>::ASSERT_EQ(easyModeRule.getDescription(), "B3S2345", "Test EasyMode Rule getDescription()");
+
+    // Tests methodes Grid
+    cout << "\n----- Tests Grid -----" << endl;
 
     // Tests constructeurs Grid
     Grid grid0("grid1test.txt");
@@ -38,12 +53,18 @@ int main() {
     grid1.setCellGrid(2, 2, 1);
     grid1.setCellGrid(1, 3, 2);
     
-    bool test1 = comparerGrid(grid0, grid1);
+    bool test1 = Test<bool>::compareGrid(grid0, grid1);
     Test<bool>::ASSERT_EQ(test1, true, "Test Constructeur Grid() from file");
 
     Grid grid2(grid0);
-    bool test2 = comparerGrid(grid1, grid2);
+    bool test2 = Test<bool>::compareGrid(grid1, grid2);
     Test<bool>::ASSERT_EQ(test2, true, "Test Constructeur Grid() copy");
+
+    // Tests getters/setters Grid
+    Test<int>::ASSERT_EQ(grid1.getHeight(), 4, "Test Grid getHeight()");
+    Test<int>::ASSERT_EQ(grid1.getWidth(), 5, "Test Grid getWidth()");
+    grid1.setCellGrid(3, 4, 1);
+    Test<bool>::ASSERT_EQ(grid1.getCellGrid(3, 4)->getState(), 1, "Test Grid setCellGrid() and getCellGrid()");
 
     // Tests calculerGrid
     Grid grid3(grid0);
@@ -54,15 +75,19 @@ int main() {
     grid3.setCellGrid(3, 2, 1);
     grid0.calculerGrid(&grid2);
     
-    bool test3 = comparerGrid(grid2, grid3);
+    bool test3 = Test<bool>::compareGrid(grid2, grid3);
     Test<bool>::ASSERT_EQ(test3, true, "Test calculerGrid()");
+
+    // Tests methodes Game
+    cout << "\n----- Tests Game -----" << endl;
+    
 
     // Summary
     cout << "\n===== Resultats =====" << endl;
-    cout << "Tests OK    : " << Test<bool>::tests_reussis << endl;
-    cout << "Tests FAIL  : " << Test<bool>::tests_rates << endl;
+    cout << "Tests OK    : " << Test<bool>::tests_reussis + Test<string>::tests_reussis << " " << endl;
+    cout << "Tests FAIL  : " << Test<bool>::tests_rates + Test<string>::tests_rates << endl;
 
-    if (Test<bool>::tests_rates == 0)
+    if (Test<bool>::tests_rates + Test<string>::tests_rates == 0)
         cout << "\n===> TOUS LES TESTS PASSES" << endl;
     else
         cout << "\n===> CERTAINS TESTS ONT ECHOUE" << endl;
