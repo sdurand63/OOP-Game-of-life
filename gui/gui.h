@@ -2,7 +2,6 @@
 #include <vector>
 #include <SFML/Graphics.hpp>
 #include "../core/grid.h"
-#include "../core/game.h"
 
 
 class GUI {
@@ -12,14 +11,14 @@ private:
     int gridHeight;
     std::vector<std::vector<int>> gridDisplay;
     sf::RenderWindow& window;
-    Game& game;
     bool paused;
     float delayBetweenSteps;
+    bool shouldStep = false;
     
 public:
-    GUI(int cellSize, int gridWidth, int gridHeight, sf::RenderWindow& window, Game& game) 
+    GUI(int cellSize, int gridWidth, int gridHeight, sf::RenderWindow& window) 
         : cellSize(cellSize), gridWidth(gridWidth), gridHeight(gridHeight), 
-          window(window), game(game), paused(false), delayBetweenSteps(1.0f) {}
+          window(window), paused(false), delayBetweenSteps(1.0f) {}
 
     void initializeGrid(Grid &Grid);
 
@@ -34,5 +33,9 @@ public:
     bool isPaused() const;
 
     float getDelayBetweenSteps() const;
+
+    bool stepRequested() const;
+
+    void clearFlags();
 
 };

@@ -1,6 +1,5 @@
 #include "cell.h"
 #include "grid.h"
-#include "game.h"
 #include "../console/console.h"
 #include "../gui/gui.h"
 #include <SFML/Graphics.hpp>
@@ -78,11 +77,20 @@ int main(){
         cout << "Espace : Pause/Reprendre" << endl;
         cout << "Fleche Haut : Accelerer" << endl;
         cout << "Fleche Bas : Ralentir" << endl;
-        cout << "R : Reset" << endl;
+        cout << "Fleche droite : Step manuel (quand en pause)" << endl;
         cout << "Echap : Quitter" << endl;
         
         while (window.isOpen()) {
             gui.handleEvents();
+
+            // Gestion du step manuel
+            if (gui.stepRequested()) {
+                Grid gridNext(grid);
+                grid.calculerGrid(&gridNext);
+                grid = gridNext;
+                gui.initializeGrid(grid);
+                gui.clearFlags();
+            }
             
             if (!gui.isPaused() && clock.getElapsedTime().asSeconds() >= gui.getDelayBetweenSteps()) {
                 Grid gridNext(grid);

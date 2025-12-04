@@ -21,6 +21,10 @@ void GUI::handleEvents() {
                     togglePause();
                     break;
 
+                case Keyboard::Right:
+                    shouldStep = true;  
+                    break;
+
                 case Keyboard::Up:
                     setSpeed(delayBetweenSteps - 0.2f);
                     break;
@@ -35,6 +39,7 @@ void GUI::handleEvents() {
         }
     }
 }
+
 
 void GUI::togglePause() {
     paused = !paused;
@@ -109,3 +114,7 @@ void GUI::renderGrid(sf::RenderWindow &window) {
     }
     window.display();
 }
+
+bool GUI::stepRequested() const {return shouldStep;}
+
+void GUI::clearFlags() {shouldStep = false;}
