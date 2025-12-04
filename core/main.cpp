@@ -5,6 +5,7 @@
 #include "../gui/gui.h"
 #include <SFML/Graphics.hpp>
 #include <iostream>
+#include <limits>
 using namespace std;
 
 int main(){
@@ -17,6 +18,11 @@ int main(){
     cout << "Votre choix : ";
     int modeChoice;
     cin >> modeChoice;
+    
+    while (modeChoice != 1 && modeChoice != 2) {
+        cout << "Choix invalide. Veuillez entrer 1 ou 2 : ";
+        cin >> modeChoice;
+    }
     
     Game game;
     
@@ -35,7 +41,7 @@ int main(){
             
             // Pause pour voir l'affichage
             cout << "Appuyez sur Entree pour continuer..." << endl;
-            cin.ignore();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
             cin.get();
         }
         
