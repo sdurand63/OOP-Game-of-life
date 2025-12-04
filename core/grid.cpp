@@ -213,26 +213,3 @@ void Grid::calculerGrid(Grid* grid2){
 
 }
 
-void Grid::afficherGrid(){
-    for (int i=0 ; i<height ; i++){
-        for (int j=0 ; j<width ; j++){
-            if (getCellGrid(i,j)->isObstacle()){
-                if (getCellGrid(i,j)->getState()){
-                    cout << "3";
-                }
-                else {
-                    cout << "2";
-                }
-            }
-            else {
-                if (getCellGrid(i,j)->getState()){
-                    cout << "1";
-                }
-                else {
-                    cout << "0";
-                }
-            }
-        }
-        cout << endl;
-    }
-}

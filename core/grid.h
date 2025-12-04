@@ -24,7 +24,6 @@ public:
     int getWidth();
     Rule* getRule();
     void calculerGrid(Grid* grid2);
-    void afficherGrid();
     
 };
 
