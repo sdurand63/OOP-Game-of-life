@@ -47,7 +47,7 @@ void Game::run(){
         for (int i = 0; i < iterations; i++){
             lastGrid = grid1.getGrid();
 
-            grid1.calculerGrid(grid2);
+            grid1.calculerGrid(&grid2);
             grid1 = grid2;
             if (grid1.getGrid() == lastGrid){
                 cout << "La grille est stable apres " << i << " iterations." << endl;
