@@ -22,7 +22,19 @@ void Game::setPause(bool p){
     pause = p;
 }
 
+int Game::getSpeed(){
+    return speed;
+}
 
+void Game::reset(){
+    // Recharger la grille initiale depuis le fichier
+    cout << "Reset du jeu..." << endl;
+}
+
+void Game::step(){
+    // Avancer d'une iteration
+    cout << "Avancer d'une iteration..." << endl;
+}
 
 void Game::run(){
     Grid grid1(filepath);
@@ -44,4 +56,3 @@ void Game::run(){
         }
     }
 }
-
