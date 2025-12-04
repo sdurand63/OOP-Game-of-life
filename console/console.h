@@ -8,7 +8,7 @@ class Console {
     private:
         Save2file saver;
     public:
-        void ShowandSave (Grid grid, const std::string& filepath);
+        void ShowandSave (Grid& grid, const std::string& filepath);
 };
 
 

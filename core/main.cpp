@@ -45,15 +45,17 @@ int main(){
         cout << "Entrez le nombre d'iterations : ";
         cin >> iterations;
         Console console;
-        Grid grid(filepath);
-        Grid gridNext(grid);
+        Grid* grid = new Grid(filepath);
+        Grid* gridNext = new Grid(*grid);
         
         for (int i = 0; i < iterations; i++) {
             cout << "\n=== Iteration " << i << " ===" << endl;
-            console.ShowandSave(grid, "output/grid_");
+            console.ShowandSave(*grid, "output/grid_");
             
-            grid.calculerGrid(&gridNext);
+            grid->calculerGrid(gridNext);
+            Grid* temp = grid;
             grid = gridNext;
+            gridNext = temp;
             
             // Pause pour voir l'affichage
             cout << "Appuyez sur Entree pour continuer..." << endl;
@@ -62,14 +64,17 @@ int main(){
         }
         
         cout << "Simulation terminee !" << endl;
+        delete grid;
+        delete gridNext;
     }
     else {
         // Mode Graphique
-        Grid grid(filepath);
-        sf::RenderWindow window(sf::VideoMode(grid.getWidth() * 10, grid.getHeight() * 10), "Jeu de la Vie");
+        Grid* grid = new Grid(filepath);
+        Grid* gridNext = new Grid(*grid);
+        sf::RenderWindow window(sf::VideoMode(grid->getWidth() * 10, grid->getHeight() * 10), "Jeu de la Vie");
         
-        GUI gui(10, grid.getWidth(), grid.getHeight(), window);
-        gui.initializeGrid(grid);
+        GUI gui(10, grid->getWidth(), grid->getHeight(), window);
+        gui.initializeGrid(*grid);
         
         sf::Clock clock;
 
@@ -85,24 +90,29 @@ int main(){
 
             // Gestion du step manuel
             if (gui.stepRequested()) {
-                Grid gridNext(grid);
-                grid.calculerGrid(&gridNext);
+                grid->calculerGrid(gridNext);
+                Grid* temp = grid;
                 grid = gridNext;
-                gui.initializeGrid(grid);
-                gui.clearFlags();
+                gridNext = temp;
+            
+            gui.initializeGrid(*grid);
+            gui.clearFlags();
             }
             
             if (!gui.isPaused() && clock.getElapsedTime().asSeconds() >= gui.getDelayBetweenSteps()) {
-                Grid gridNext(grid);
-                grid.calculerGrid(&gridNext);
+                grid->calculerGrid(gridNext);
+                Grid* temp = grid;
                 grid = gridNext;
+                gridNext = temp;
                 
-                gui.initializeGrid(grid);
+                gui.initializeGrid(*grid);
                 clock.restart();
             }
             
             gui.renderGrid(window);
         }
+        delete grid;
+        delete gridNext;
     }
     
     return 0;

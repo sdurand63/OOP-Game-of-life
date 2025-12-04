@@ -23,6 +23,6 @@ class Save2file {
             DefineHour();
         };
 
-        void saveToFile( Grid grid, const std::string& filepath);
+        void saveToFile( Grid& grid, const std::string& filepath);
         void DefineHour();
 };
