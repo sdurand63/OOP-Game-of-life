@@ -1,13 +1,14 @@
 #pragma once
 #include <iostream>
 #include <fstream>
-#include "grid.h"
+#include "cell.h"
 using namespace std;
 
 class Game{
 private:
     string filepath;
     int iterations;
+
     Cell*** lastGrid;
     int lastHeight;
     int lastWidth;

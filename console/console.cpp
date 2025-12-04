@@ -1,8 +1,11 @@
 #include "console.h"   
-
+#include <sys/stat.h>  // Pour créer un dossier
 
 
 void Console::ShowandSave(Grid grid, const std::string& filepath){
+    // Créer le dossier output s'il n'existe pas
+        mkdir("output", 0777);
+    
     int height = grid.getHeight();
     int width = grid.getWidth();
     std::cout << "O for alive, - for dead, X for obstacle alive, # for obstacle dead" << std::endl;

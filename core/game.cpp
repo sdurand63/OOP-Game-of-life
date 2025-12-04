@@ -1,6 +1,4 @@
 #include "game.h"
-#include <iostream>
-using namespace std;
 
 Game::Game(){
     bool validFile = false;
@@ -52,6 +50,8 @@ int Game::getLastHeight(){
 
 int Game::getLastWidth(){
     return lastWidth;
+}
+
 void Game::AddSpeed(int s){
     speed += s;
 }

@@ -21,14 +21,6 @@ void GUI::handleEvents() {
                     togglePause();
                     break;
 
-                case Keyboard::R:
-                    game.reset();
-                    break;
-
-                case Keyboard::Right:
-                    game.step();
-                    break;
-
                 case Keyboard::Up:
                     setSpeed(delayBetweenSteps - 0.2f);
                     break;
@@ -46,7 +38,6 @@ void GUI::handleEvents() {
 
 void GUI::togglePause() {
     paused = !paused;
-    game.setPause(paused);
 }
 
 void GUI::setSpeed(float delay) {
