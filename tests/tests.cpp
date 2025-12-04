@@ -1,5 +1,7 @@
 #include "tests.h"
 #include "../core/grid.h"
+#include "../core/cell.h"
+#include "../core/game.h"
 #include <iostream>
 using namespace std;
 
@@ -42,11 +44,16 @@ int main() {
         grid0.calculerGrid(grid2);
         Test<bool>::ASSERT_EQ(grid2.getGrid(),grid3.getGrid(), "Test calculerGrid()");
 
-        // Test run ?
-
+        // Test run
+        Game game;
+        
+        
         
         // Tests Rule ?
-
+        Rule* rule = new Standard();
+        Test<bool>::ASSERT_EQ(rule->applyRule(3, false), true, "Test Rule applyRule() naissance");
+        Test<bool>::ASSERT_EQ(rule->applyRule(2, true), false, "Test Rule applyRule() survie");
+        Test<bool>::ASSERT_EQ(rule->applyRule(4, true), true, "Test Rule applyRule() mort");
 
         // Summary
         cout << "\n===== Resultats =====" << endl;
