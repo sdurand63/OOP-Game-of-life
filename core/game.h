@@ -37,7 +37,9 @@ public:
     void AddSpeed(int s);
     int getSpeed();
 
-    void run();   
+    void run();
+    void reset();
+    void step();
 
 };
 

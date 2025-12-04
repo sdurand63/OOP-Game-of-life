@@ -2,6 +2,67 @@
 #include "gui.h"
 #include "../core/grid.h"
 
+using namespace sf;
+
+void GUI::handleEvents() {
+    Event event;
+    while (window.pollEvent(event)) {
+        if (event.type == Event::Closed) {
+            window.close();
+        }
+
+        if (event.type == Event::KeyPressed) {
+            switch (event.key.code) {
+                case Keyboard::Escape:
+                    window.close();
+                    break;
+
+                case Keyboard::Space:
+                    togglePause();
+                    break;
+
+                case Keyboard::R:
+                    game.reset();
+                    break;
+
+                case Keyboard::Right:
+                    game.step();
+                    break;
+
+                case Keyboard::Up:
+                    setSpeed(delayBetweenSteps - 0.2f);
+                    break;
+
+                case Keyboard::Down:
+                    setSpeed(delayBetweenSteps + 0.2f);
+                    break;
+
+                default:
+                    break;
+            }
+        }
+    }
+}
+
+void GUI::togglePause() {
+    paused = !paused;
+    game.setPause(paused);
+}
+
+void GUI::setSpeed(float delay) {
+    if (delay >= 0.1f) {
+        delayBetweenSteps = delay;
+    }
+}
+
+bool GUI::isPaused() const {
+    return paused;
+}
+
+float GUI::getDelayBetweenSteps() const {
+    return delayBetweenSteps;
+}
+
 void GUI::initializeGrid(Grid &Grid) {
     gridDisplay.resize(gridWidth, std::vector<int>(gridHeight, 0));
     for (int x = 0; x < gridWidth; ++x) {
