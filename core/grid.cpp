@@ -44,7 +44,7 @@ Grid::Grid(string filePath){
             for (int l = 0; l < height; ++l) {
                 grid[l] = new Cell*[width];
                 for (int c = 0; c < width; ++c) {
-                    grid[l][c] = new NormalCell();
+                    grid[l][c] = new NormalCell(false);
                 }
             }
             
@@ -101,7 +101,7 @@ Grid::Grid(int h, int w){
     for (int l = 0; l < height; ++l) {
         grid[l] = new Cell*[width];
         for (int c = 0; c < width; ++c) {
-            grid[l][c] = new NormalCell();
+            grid[l][c] = new NormalCell(false);
         }
     }
     cout << "Grille generee avec succes !" << endl;
