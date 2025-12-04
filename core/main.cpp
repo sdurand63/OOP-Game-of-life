@@ -49,9 +49,9 @@ int main(){
     }
     else {
         // Mode Graphique
-        sf::RenderWindow window(sf::VideoMode(800, 600), "Jeu de la Vie");
-        
         Grid grid(game.getFilepath());
+        sf::RenderWindow window(sf::VideoMode(grid.getWidth() * 10, grid.getHeight() * 10), "Jeu de la Vie");
+        
         GUI gui(10, grid.getWidth(), grid.getHeight(), window, game);
         gui.initializeGrid(grid);
         
