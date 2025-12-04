@@ -2,6 +2,7 @@
 #include "../core/grid.h"
 #include "../core/cell.h"
 #include "../core/rule.h"
+#include "../core/game.h"
 #include <iostream>
 using namespace std;
 
@@ -77,10 +78,6 @@ int main() {
     
     bool test3 = Test<bool>::compareGrid(grid2, grid3);
     Test<bool>::ASSERT_EQ(test3, true, "Test calculerGrid()");
-
-    // Tests methodes Game
-    cout << "\n----- Tests Game -----" << endl;
-    
 
     // Summary
     cout << "\n===== Resultats =====" << endl;
