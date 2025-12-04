@@ -52,6 +52,26 @@ int Game::getLastHeight(){
 
 int Game::getLastWidth(){
     return lastWidth;
+void Game::AddSpeed(int s){
+    speed += s;
+}
+
+void Game::setPause(bool p){
+    pause = p;
+}
+
+int Game::getSpeed(){
+    return speed;
+}
+
+void Game::reset(){
+    // Recharger la grille initiale depuis le fichier
+    cout << "Reset du jeu..." << endl;
+}
+
+void Game::step(){
+    // Avancer d'une iteration
+    cout << "Avancer d'une iteration..." << endl;
 }
 
 void Game::run(){
@@ -66,13 +86,12 @@ void Game::run(){
         grid1.calculerGrid(&grid2);
         grid1 = grid2;
 
-        if (grid1.getGrid() == lastGrid){
-            if (i<iterations-1){
+            grid1.calculerGrid(grid2);
+            grid1 = grid2;
+            if (grid1.getGrid() == lastGrid){
                 cout << "La grille est stable apres " << i << " iterations." << endl;
+                break;
             }
-            cout << "Fin de la simulation." << endl;
-            break;
         }
     }
 }
-

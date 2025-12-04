@@ -11,6 +11,8 @@ private:
     Cell*** lastGrid;
     int lastHeight;
     int lastWidth;
+    int speed = 1000; // milliseconds
+    bool pause = false;
 public:
     Game();
 
@@ -21,8 +23,13 @@ public:
     Cell*** getLastGrid();
     int getLastHeight();
     int getLastWidth();
+    void setPause(bool p);
+    void AddSpeed(int s);
+    int getSpeed();
 
-    void run();    
+    void run();
+    void reset();
+    void step();
 
 };
 
