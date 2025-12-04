@@ -50,6 +50,8 @@ int Game::getLastHeight(){
 
 int Game::getLastWidth(){
     return lastWidth;
+}
+
 void Game::AddSpeed(int s){
     speed += s;
 }

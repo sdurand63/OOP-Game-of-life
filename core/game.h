@@ -1,6 +1,7 @@
 #pragma once
 #include <iostream>
 #include <fstream>
+#include "cell.h"
 using namespace std;
 
 class Game{
