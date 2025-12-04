@@ -21,6 +21,7 @@ public:
     static void ASSERT_EQ(T val1, T val2, string testName) {
         printResult((val1) == (val2), testName); 
     }
+    
 
 }; 
 

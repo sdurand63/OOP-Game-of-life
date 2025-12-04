@@ -44,7 +44,7 @@ Grid::Grid(string filePath){
             for (int l = 0; l < height; ++l) {
                 grid[l] = new Cell*[width];
                 for (int c = 0; c < width; ++c) {
-                    grid[l][c] = new NormalCell(false);
+                    grid[l][c] = new NormalCell(0);
                 }
             }
             
@@ -58,13 +58,13 @@ Grid::Grid(string filePath){
                     case '0':
                         break;
                     case '1':
-                        grid[currentLine-1][currentCol]->setState(true); 
+                        grid[currentLine-1][currentCol]->setState(1); 
                         break;
                     case '2':
-                        grid[currentLine-1][currentCol] = new Obstacle(false);
+                        grid[currentLine-1][currentCol] = new Obstacle(0);
                         break;
                     case '3':
-                        grid[currentLine-1][currentCol] = new Obstacle(true);
+                        grid[currentLine-1][currentCol] = new Obstacle(1);
                         break;
                     default:
                         continue;
@@ -92,6 +92,7 @@ Grid::Grid(string filePath){
             rule = new Standard();
             break;
     }
+    cout <<endl;
 }
 
 Grid::Grid(int h, int w){
@@ -101,10 +102,10 @@ Grid::Grid(int h, int w){
     for (int l = 0; l < height; ++l) {
         grid[l] = new Cell*[width];
         for (int c = 0; c < width; ++c) {
-            grid[l][c] = new NormalCell(false);
+            grid[l][c] = new NormalCell(0);
         }
     }
-    cout << "Grille generee avec succes !" << endl;
+    cout << "Grille chargee avec succes !" << endl;
 
     cout << "Avec quelle regle voulez-vous jouer ?" << endl;
     cout << "1. Classique - 2. EasyMode : ";
@@ -121,14 +122,26 @@ Grid::Grid(int h, int w){
             rule = new Standard();
             break;
     }
+    cout <<endl;
 }
 
-Grid::Grid(Grid& other){
-    grid = other.getGrid();
+Grid::Grid(Grid&other){
     height = other.getHeight();
     width = other.getWidth();
     rule = other.getRule();
-    cout << "Grille copiee avec succes !" << endl;
+    grid = new Cell**[height];
+    for (int l = 0; l < height; ++l) {
+        grid[l] = new Cell*[width];
+        for (int c = 0; c < width; ++c) {
+            Cell* otherCell = other.getCellGrid(l, c);
+            if (otherCell->isObstacle()){
+                grid[l][c] = new Obstacle(otherCell->getState());
+            }
+            else {
+                grid[l][c] = new NormalCell(otherCell->getState());
+            }
+        }
+    }
 }
 
 
@@ -144,8 +157,13 @@ void Grid::setGrid(Cell*** G){
     grid = G;
 }
 
-void Grid::setCellGrid(int x, int y,bool newState){
-    grid[x][y]->setState(newState);
+void Grid::setCellGrid(int x, int y,int newState){
+    if (newState == 2 || newState == 3){
+        grid[x][y] = new Obstacle(newState - 2);
+    }
+    else {
+        grid[x][y]->setState(newState);
+    }
 }
 
 int Grid::getHeight(){
@@ -161,7 +179,7 @@ Rule* Grid::getRule(){
 }
 
 
-void Grid::calculerGrid(Grid grid2){
+void Grid::calculerGrid(Grid* grid2){
     int cpt;
     bool state;
     int line, col;
@@ -174,15 +192,17 @@ void Grid::calculerGrid(Grid grid2){
                 cpt=0;
                 for (int i=-1 ; i<2 ; i++){
                     for (int j=-1 ; j<2 ; j++){
+                        if (i==0 && j==0){
+                            continue;
+                        }
                         int x = (line + i + height) % height;
                         int y = (col + j + width) % width;
                         if (getCellGrid(x,y)->getState() == 1) cpt++;
                     }
                 }
-
                 state = getCellGrid(line,col)->getState();
                 if (rule->applyRule(cpt, state)){
-                    grid2.setCellGrid(line,col, !state);
+                    grid2->setCellGrid(line,col, !state);
                 }
                 else {
                     continue;
@@ -190,5 +210,6 @@ void Grid::calculerGrid(Grid grid2){
             }
         }
     }
-   
+
 }
+
