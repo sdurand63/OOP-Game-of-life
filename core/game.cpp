@@ -25,7 +25,10 @@ void Game::run(){
         grid1 = grid2;
 
         if (grid1.getGrid() == lastGrid){
-            cout << "La grille est stable apres " << i << " iterations." << endl;
+            if (i<iterations-1){
+                cout << "La grille est stable apres " << i << " iterations." << endl;
+            }
+            cout << "Fin de la simulation." << endl;
             break;
         }
     }

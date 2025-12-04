@@ -5,7 +5,7 @@ class Cell {
     protected:
         bool cellState; // true for alive, false for dead
     public:
-        Cell(bool s_i=false) : cellState(s_i) {}
+        Cell(bool s_i) : cellState(s_i) {}
 
         bool getState(){
             return cellState;
@@ -36,7 +36,7 @@ public:
 
 class NormalCell:public Cell{
 public:
-    NormalCell():Cell() {};
+    NormalCell(bool s_i) : Cell(s_i) {};
     
     bool isObstacle(){
         return false;
