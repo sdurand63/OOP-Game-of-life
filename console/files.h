@@ -22,6 +22,10 @@ class Save2file {
             numberOfGenerations = 0;
             DefineHour();
         };
+        
+        std::string getHour() {
+            return hour;
+        }
 
         void saveToFile( Grid grid, const std::string& filepath);
         void DefineHour();

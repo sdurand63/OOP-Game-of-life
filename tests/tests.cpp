@@ -2,7 +2,10 @@
 #include "../core/grid.h"
 #include "../core/cell.h"
 #include "../core/rule.h"
+#include "../console/files.h"
 #include <iostream>
+#include <chrono>
+#include <format>
 using namespace std;
 
 
@@ -78,9 +81,24 @@ int main() {
     bool test3 = Test<bool>::compareGrid(grid2, grid3);
     Test<bool>::ASSERT_EQ(test3, true, "Test calculerGrid()");
 
-    // Tests methodes Game
-    cout << "\n----- Tests Game -----" << endl;
+    // Tests methodes Files
+    cout << "\n----- Tests Files -----" << endl;
     
+    Save2file file;
+    file.DefineHour();
+    string hour = file.getHour();
+    auto now = chrono::system_clock::now();
+    time_t t = chrono::system_clock::to_time_t(now);
+    tm local_tm = *localtime(&t);
+    string expectedHour = format("{:%Y%m%d_%H%M%S}", local_tm);
+
+    Test<string>::ASSERT_EQ(hour, expectedHour, "Test DefineHour()");
+
+    file.saveToFile(grid3, "");
+    Grid grid4("");
+    bool test4 = Test<bool>::compareGrid(grid3, grid4);
+    Test<bool>::ASSERT_EQ(test4, true, "Test saveToFile()");
+
 
     // Summary
     cout << "\n===== Resultats =====" << endl;
@@ -88,7 +106,7 @@ int main() {
     cout << "Tests FAIL  : " << Test<bool>::tests_rates + Test<string>::tests_rates << endl;
 
     if (Test<bool>::tests_rates + Test<string>::tests_rates == 0)
-        cout << "\n===> TOUS LES TESTS PASSES" << endl;
+        cout << "\n===> TOUS LES TESTS SONT PASSES" << endl;
     else
         cout << "\n===> CERTAINS TESTS ONT ECHOUE" << endl;
 
