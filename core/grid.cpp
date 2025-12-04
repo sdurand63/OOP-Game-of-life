@@ -61,9 +61,11 @@ Grid::Grid(string filePath){
                         grid[currentLine-1][currentCol]->setState(1); 
                         break;
                     case '2':
+                        delete grid[currentLine-1][currentCol];
                         grid[currentLine-1][currentCol] = new Obstacle(0);
                         break;
                     case '3':
+                        delete grid[currentLine-1][currentCol];
                         grid[currentLine-1][currentCol] = new Obstacle(1);
                         break;
                     default:
@@ -125,7 +127,7 @@ Grid::Grid(int h, int w){
     cout <<endl;
 }
 
-Grid::Grid(Grid&other){
+Grid::Grid(Grid& other){
     height = other.getHeight();
     width = other.getWidth();
     rule = other.getRule();
@@ -144,6 +146,16 @@ Grid::Grid(Grid&other){
     }
 }
 
+Grid::~Grid(){
+    for (int l = 0; l < height; ++l) {
+        for (int c = 0; c < width; ++c) {
+            delete grid[l][c];
+        }
+        delete[] grid[l];
+    }
+    delete[] grid;
+    delete rule;
+}
 
 Cell*** Grid::getGrid(){
     return grid;
@@ -159,6 +171,7 @@ void Grid::setGrid(Cell*** G){
 
 void Grid::setCellGrid(int x, int y,int newState){
     if (newState == 2 || newState == 3){
+        delete grid[x][y];
         grid[x][y] = new Obstacle(newState - 2);
     }
     else {
