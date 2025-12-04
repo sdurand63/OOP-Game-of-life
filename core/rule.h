@@ -5,9 +5,11 @@ using namespace std;
 class Rule{
 
 public:
+    virtual ~Rule() = default;
     virtual bool applyRule(int cpt, bool state) = 0;
     virtual string getRuleName() = 0;
     virtual string getDescription() = 0;
+    virtual Rule* clone() const = 0;
 };
 
 class Standard : public Rule{
@@ -26,6 +28,9 @@ public:
     }
     string getDescription() override {
         return "B3S23";
+    }
+    Rule* clone() const override {
+        return new Standard(*this);
     }
 };
 
@@ -46,5 +51,8 @@ public:
     }
     string getDescription() override {
         return "B3S2345";
+    }
+    Rule* clone() const override {
+        return new EasyMode(*this);
     }
 };

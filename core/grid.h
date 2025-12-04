@@ -15,6 +15,7 @@ public:
     Grid(string filePath);
     Grid(int h, int w);
     Grid(Grid& other);
+    Grid& operator=(Grid& other);
 
     ~Grid();
 

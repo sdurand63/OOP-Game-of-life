@@ -44,3 +44,4 @@
 *.code-workspace
 #grilles temporaires
 grid_*.txt
+output/
