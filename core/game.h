@@ -1,16 +1,13 @@
 #pragma once
 #include <iostream>
 #include <fstream>
-#include "grid.h"
 using namespace std;
 
 class Game{
 private:
     string filepath;
     int iterations;
-    Cell*** lastGrid;
-    int speed = 1000; // milliseconds
-    bool pause = false;
+
 public:
     Game(){
         bool validFile = false;
@@ -30,17 +27,8 @@ public:
         cin >> iterations;
     }
 
-    int getIterations();
-    string getFilepath();
-    Cell*** getLastGrid();
-    void setPause(bool p);
-    void AddSpeed(int s);
-    int getSpeed();
-
-    void run();
-    void reset();
-    void step();
-
+    int getIterations() { return iterations; }
+    string getFilepath() { return filepath; }
 };
 
 
