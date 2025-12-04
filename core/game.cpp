@@ -14,19 +14,33 @@ Cell*** Game::getLastGrid(){
     return lastGrid;
 }
 
+void Game::AddSpeed(int s){
+    speed += s;
+}
+
+void Game::setPause(bool p){
+    pause = p;
+}
+
+
+
 void Game::run(){
     Grid grid1(filepath);
     Grid grid2(grid1);
 
-    for (int i = 0; i < iterations; i++){
-        lastGrid = grid1.getGrid();
+    if (pause){
+        cout << "Appuyez sur espace pour continuer..." << endl;
+    }
+    else{
+        for (int i = 0; i < iterations; i++){
+            lastGrid = grid1.getGrid();
 
-        grid1.calculerGrid(grid2);
-        grid1 = grid2;
-
-        if (grid1.getGrid() == lastGrid){
-            cout << "La grille est stable apres " << i << " iterations." << endl;
-            break;
+            grid1.calculerGrid(grid2);
+            grid1 = grid2;
+            if (grid1.getGrid() == lastGrid){
+                cout << "La grille est stable apres " << i << " iterations." << endl;
+                break;
+            }
         }
     }
 }

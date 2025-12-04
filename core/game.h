@@ -9,6 +9,8 @@ private:
     string filepath;
     int iterations;
     Cell*** lastGrid;
+    int speed = 1000; // milliseconds
+    bool pause = false;
 public:
     Game(){
         bool validFile = false;
@@ -31,8 +33,11 @@ public:
     int getIterations();
     string getFilepath();
     Cell*** getLastGrid();
+    void setPause(bool p);
+    void AddSpeed(int s);
+    int getSpeed();
 
-    void run();    
+    void run();   
 
 };
 
