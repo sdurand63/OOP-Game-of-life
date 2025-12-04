@@ -9,6 +9,7 @@ using namespace std;
 int main() {
     {   
         // Tests methodes Cell
+        cout << "===== Tests des methodes Cell =====" << endl;
         NormalCell cell1(false);
         Obstacle obstacle1(false);
         Test<bool>::ASSERT_EQ(cell1.isObstacle(), false, "Test NormalCell isObstacle()");
@@ -16,6 +17,7 @@ int main() {
 
 
         // Tests constructeurs Grid
+        cout << "\n===== Tests des constructeurs Grid =====" << endl;
         Grid grid0("grid1test.txt");
         Grid grid1(4,5);
         grid1.setCellGrid(0, 0, true);
@@ -31,6 +33,7 @@ int main() {
 
 
         // Tests calculerGrid
+        cout << "\n===== Tests calculerGrid =====" << endl;
         Grid grid3(grid0);
         grid3.setCellGrid(0,0,0);
         grid3.setCellGrid(0,2,0);
@@ -45,11 +48,11 @@ int main() {
         Test<bool>::ASSERT_EQ(grid2.getGrid(),grid3.getGrid(), "Test calculerGrid()");
 
         // Test run
-        Game game;
         
         
         
         // Tests Rule ?
+        cout << "\n===== Tests des methodes Rule =====" << endl;
         Rule* rule = new Standard();
         Test<bool>::ASSERT_EQ(rule->applyRule(3, false), true, "Test Rule applyRule() naissance");
         Test<bool>::ASSERT_EQ(rule->applyRule(2, true), false, "Test Rule applyRule() survie");
