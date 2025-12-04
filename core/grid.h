@@ -19,11 +19,11 @@ public:
     Cell*** getGrid();
     Cell* getCellGrid(int x, int y);
     void setGrid(Cell*** G);
-    void setCellGrid(int x, int y, bool newState);
+    void setCellGrid(int x, int y, int newState);
     int getHeight();
     int getWidth();
     Rule* getRule();
-    void calculerGrid(Grid grid2);
+    void calculerGrid(Grid* grid2);
     
 };
 
