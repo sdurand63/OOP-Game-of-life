@@ -109,3 +109,7 @@ void GUI::renderGrid(sf::RenderWindow &window) {
     }
     window.display();
 }
+
+std::vector<std::vector<int>> GUI::getGridDisplay() const {
+    return gridDisplay;
+}
