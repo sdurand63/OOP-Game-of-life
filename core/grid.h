@@ -16,6 +16,8 @@ public:
     Grid(int h, int w);
     Grid(Grid& other);
 
+    ~Grid();
+
     Cell*** getGrid();
     Cell* getCellGrid(int x, int y);
     void setGrid(Cell*** G);
