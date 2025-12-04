@@ -44,6 +44,7 @@ void Save2file::saveToFile( Grid grid, const std::string& filepath){
 
     std::ofstream outFile(fullFilePath);
     if (outFile.is_open()){
+        outFile << height << " " << width << "\n";
         for (const std::vector<short>& row : gridasVector){
             for (const short& cellState : row){
                 outFile << cellState << " ";

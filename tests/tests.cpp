@@ -4,14 +4,15 @@
 #include "../core/rule.h"
 #include "../console/files.h"
 #include <iostream>
-#include <chrono>
-#include <format>
+#include <iomanip>
+#include <ctime>
 using namespace std;
 
 
 
 int main() {
     cout << "===== Debut des tests =====\n" << endl;
+    cout << "Précisions : pour chaque creation de grid, remplir chaque règle avec la même valeur : soit toujours 1, soit toujours 2." << endl;
 
 
     // Tests methodes Cell
@@ -87,15 +88,19 @@ int main() {
     Save2file file;
     file.DefineHour();
     string hour = file.getHour();
-    auto now = chrono::system_clock::now();
-    time_t t = chrono::system_clock::to_time_t(now);
-    tm local_tm = *localtime(&t);
-    string expectedHour = format("{:%Y%m%d_%H%M%S}", local_tm);
+    std::time_t t = std::time(nullptr);
+    std::tm* tm = std::localtime(&t);
+
+    std::ostringstream oss;
+    oss << std::put_time(tm, "%Y%m%d_%H%M%S");
+
+    std::string expectedHour = oss.str();
 
     Test<string>::ASSERT_EQ(hour, expectedHour, "Test DefineHour()");
 
     file.saveToFile(grid3, "");
-    Grid grid4("");
+    string filepath = "../tests/" + hour + "_0.txt";
+    Grid grid4(filepath);
     bool test4 = Test<bool>::compareGrid(grid3, grid4);
     Test<bool>::ASSERT_EQ(test4, true, "Test saveToFile()");
 
