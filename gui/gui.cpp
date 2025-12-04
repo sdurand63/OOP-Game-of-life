@@ -58,8 +58,8 @@ void GUI::initializeGrid(Grid &Grid) {
     gridDisplay.resize(gridWidth, std::vector<int>(gridHeight, 0));
     for (int x = 0; x < gridWidth; ++x) {
         for (int y = 0; y < gridHeight; ++y) {
-            if (!Grid.getCellGrid(x,y)->isObstacle()) {
-                if (Grid.getCellGrid(x,y)->getState() == 1) {
+            if (!Grid.getCellGrid(y,x)->isObstacle()) {
+                if (Grid.getCellGrid(y,x)->getState() == 1) {
                     gridDisplay[x][y] = 1;
                 } 
                 else {

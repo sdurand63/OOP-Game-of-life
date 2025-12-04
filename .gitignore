@@ -42,6 +42,5 @@
 *.json
 
 *.code-workspace
-
-# CodeQL artifacts
-_codeql_detected_source_root
+#grilles temporaires
+grid_*.txt

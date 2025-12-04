@@ -1,4 +1,6 @@
 #include "game.h"
+#include <iostream>
+#include "grid.h"
 
 Game::Game(){
     bool validFile = false;
@@ -94,4 +96,3 @@ void Game::run(){
             }
         }
     }
-}

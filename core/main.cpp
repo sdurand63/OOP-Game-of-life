@@ -50,9 +50,9 @@ int main(){
     else {
         // Mode Graphique
         sf::RenderWindow window(sf::VideoMode(800, 600), "Jeu de la Vie");
-        GUI gui(20, 40, 30, window, game);
         
         Grid grid(game.getFilepath());
+        GUI gui(10, grid.getWidth(), grid.getHeight(), window, game);
         gui.initializeGrid(grid);
         
         sf::Clock clock;
