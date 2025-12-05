@@ -72,10 +72,11 @@ float GUI::getDelayBetweenSteps() const {
 void GUI::initializeGrid(Grid &Grid) {
     gridDisplay.resize(gridWidth, std::vector<int>(gridHeight, 0));
     
-    for (int x = 0; x < gridWidth; ++x) {
+    // inverted coordinates because in the graphic grid : x = position according to columns (width) and y = position according to rows (height)
+    for (int x = 0; x < gridWidth; ++x) {           
         for (int y = 0; y < gridHeight; ++y) {
-            if (!Grid.getCellGrid(y,x)->isObstacle()) {
-                if (Grid.getCellGrid(y,x)->getState() == 1) {
+            if (!Grid.getCellGrid(y,x)->isObstacle()) {         // inversion here
+                if (Grid.getCellGrid(y,x)->getState() == 1) {  // inversion here
                     gridDisplay[x][y] = 1;
                 } 
                 else {
@@ -83,7 +84,7 @@ void GUI::initializeGrid(Grid &Grid) {
                 }
             }
             else {
-                if (Grid.getCellGrid(y,x)->getState() == 1) {
+                if (Grid.getCellGrid(y,x)->getState() == 1) {   // inversion here
                     gridDisplay[x][y] = 3;
                 } 
                 else {

@@ -108,6 +108,9 @@ Elle permet :
 ### 🔄Flux de Données Principal
 
 Le programme principal (main.cpp) gère le déroulé du programme. On demande d'abord le chemin de la grille initiale, puis le mode de jeu (graphique ou console).  
+  
+Pour les détails, se référer aux diagrammes UML fournis dans le dossier 'diagrams'.  
+Résumé du flux de données
 
 ```
 Fichier d'entrée

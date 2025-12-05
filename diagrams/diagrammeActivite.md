@@ -1,7 +1,8 @@
 ```mermaid
 flowchart TD
     Start([Début]) --> Welcome[Afficher message bienvenue]
-    Welcome --> AskFile{Fichier valide ?}
+    Welcome --> AskFilepath[Demande du chemin <br/>  du fichier]
+    AskFilepath --> AskFile{Fichier valide ?}
     AskFile -->|Non| ErrorFile[Afficher erreur fichier]
     ErrorFile --> AskFile
     AskFile -->|Oui| AskMode[Demander choix mode <br/> affichage]
@@ -23,7 +24,7 @@ flowchart TD
     IncrC --> LoopConsole
     LoopConsole -->|Non| EndConsole[Afficher fin simulation]
     EndConsole --> CleanC[Libérer mémoire]
-    CleanC --> End([Fin])
+    CleanC ----> End([Fin])
     
     CheckMode -->|Non| ModeGraphique[Mode Graphique]
     ModeGraphique --> CreateGridG[Créer grid et gridNext]
@@ -51,6 +52,6 @@ flowchart TD
     Render --> LoopWindow
     
     LoopWindow -->|Non| CleanG[Libérer mémoire]
-    CleanG --> End
+    CleanG ----> End
     
 ```
