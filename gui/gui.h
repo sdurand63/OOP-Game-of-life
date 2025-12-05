@@ -95,4 +95,6 @@ public:
      */
     void clearFlags();
 
+    std::vector<std::vector<int>> getGridDisplay();
+
 };

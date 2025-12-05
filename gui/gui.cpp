@@ -201,3 +201,5 @@ bool GUI::stepRequested() const {return shouldStep;}
  * @brief Clears the step request flag after processing
  */
 void GUI::clearFlags() {shouldStep = false;}
+
+std::vector<std::vector<int>> GUI::getGridDisplay(){return gridDisplay; }

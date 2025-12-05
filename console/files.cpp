@@ -76,6 +76,7 @@ void Save2file::saveToFile( Grid& grid, const std::string& filepath){
     // Write grid data to file
     std::ofstream outFile(fullFilePath);
     if (outFile.is_open()){
+        outFile << height << " " << width << endl;
         for (const std::vector<short>& row : gridasVector){
             for (const short& cellState : row){
                 outFile << cellState << " ";
@@ -88,3 +89,5 @@ void Save2file::saveToFile( Grid& grid, const std::string& filepath){
     // Increment generation counter for next save
     numberOfGenerations++;
 }
+
+string Save2file::getHour() {return hour;}
