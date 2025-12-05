@@ -21,72 +21,45 @@ classDiagram
         + isObstacle() bool
     }
 
-    class Game{
-        - filepath : string
-        - iterations : int
-        - lastGrid : Cell***
-        - lastHeight : int
-        - lastWidth : int 
-        - speed : int
-        - pause : bool
-
-        + Game()
-        + ~Game()
-        + getIteration() int
-        + getFilepath() string
-        + getLastGrid() Cell***
-        + getLastHeight() int
-        + getLastWidth() int
-        + setPause(boo) void
-        + addSpeed(int) void
-        + getSpeed() int
-
-        + run() void
-        + reset() void
-        + step() void
-
-    }
-
     class Grid{
         - height : int
         - width : int 
-        - grid : Cell***
-        - rule : Rule*
+        - grid : Cell***‎ 
+        - rule : Rule*‎ 
 
         + Grid(string)
-        + Grid(&Grid)
         + Grid(int, int)
+        + Grid(&Grid)
         + ~Grid()
 
 
-        + getGrid() Cell***
-        + getCellGrid(int, int) Cell*
-        + setGrid(Cell***) void
+        + getGrid() Cell***‎ 
+        + getCellGrid(int, int) Cell*‎ 
+        + setGrid(Cell***‎ ) void
         + setCellGrid(int, int, int) void
         + getHeight() int
         + getWidth() int
-        + getRule() Rule*
+        + getRule() Rule*‎ 
         + calculerGrid(Grid) void
     }
 
 
     class Rule{
-        + virtual getName() string
-        + virtual getDescription() string
         + virtual applyRule(int, bool) bool
+        + virtual getRuleName() string
+        + virtual getDescription() string
     }
 
     class Standard{
+        + applyRule(int, bool)
         + getName() string
         + getDescription() string
-        + applyRule(int, bool)
     }
 
     class EasyMode{
-        + ~Rule()
+        + applyRule(int, bool)        
         + getName() string
         + getDescription() string
-        + applyRule(int, bool)
     }
 
     class Save2File{
@@ -94,14 +67,14 @@ classDiagram
         - hour : string
 
         + Save2File
-        + saveToFile(Grid, const string&) void
+        + saveToFile(Grid&, const string&) void
         + DefineHour() void
     }
 
     class Console{
         - saver : Save2File
 
-        + ShowandSave(Grid, const string&)
+        + ShowandSave(Grid&, const string&)
     }
 
     class GUI {
@@ -110,11 +83,11 @@ classDiagram
         - gridHeight : int
         - gridDisplay : vector~vector~int~~
         - window : RenderWindow&
-        - game : Game&
         - paused : bool
         - delayBetweenSteps : float
+        - shouldStep : bool
         
-        + GUI(int, int, int, RenderWindow&, Game&)
+        + GUI(int, int, int, RenderWindow&)
         + initializeGrid(Grid&) void
         + renderGrid(RenderWindow&) void
         + handleEvents() void
@@ -122,6 +95,8 @@ classDiagram
         + setSpeed(float) void
         + isPaused() bool
         + getDelayBetweenSteps() float
+        + stepRequested() bool
+        + clearFlag() void
     }
 
     class Tests~T~ {
@@ -136,15 +111,13 @@ classDiagram
 
     Cell <|-- NormalCell
     Cell <|-- Obstacle
-    Grid o-- Cell
-    Grid o-- Rule
-    Game o-- Cell
     Rule <|-- Standard
     Rule <|-- EasyMode
+    Grid o-- Cell
+    Grid o-- Rule
     Console o-- Save2File
     Console <-- Grid
     Save2File <-- Grid
-    GUI o-- Game
     GUI <-- Grid
     Tests <-- Grid
     Tests <-- Cell
