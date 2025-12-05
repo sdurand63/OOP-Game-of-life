@@ -169,12 +169,14 @@ Pour executer le programme depuis le terminal :
 
   
 Pour executer le programme :  
-- g++ src/core/main.cpp src/core/grid.cpp src/core/cells/cell.cpp src/core/cells/NormalCell.cpp src/core/cells/obstacle.cpp src/core/rules/easymode.cpp src/core/rules/standard.cpp src/console/console.cpp src/console/files.cpp src/gui/gui.cpp -o compil.exe -lsfml-graphics -lsfml-window -lsfml-system -O4  
+- g++ -o exe_jeudelavie src/core/main.cpp src/core/grid.cpp src/core/cells/cell.cpp src/core/cells/NormalCell.cpp src/core/cells/obstacle.cpp src/core/rules/easymode.cpp src/core/rules/standard.cpp src/console/console.cpp src/console/files.cpp src/gui/gui.cpp -lsfml-graphics -lsfml-window -lsfml-system -O4 
+- ./exe_jeudelavie 
 - chemin de la grille test : grille_test.txt  
   
 
 Pour executer les tests unitaires :  
-- g++ -o tests.exe src/tests/tests.cpp src/core/grid.cpp src/console/files.cpp src/gui/gui.cpp src/core/cells/cell.cpp src/core/cells/NormalCell.cpp src/core/cells/obstacle.cpp src/core/rules/easymode.cpp src/core/rules/standard.cpp -lsfml-graphics -lsfml-window -lsfml-system
+- g++ -o exe_tests src/tests/tests.cpp src/core/grid.cpp src/console/files.cpp src/gui/gui.cpp src/core/cells/cell.cpp src/core/cells/NormalCell.cpp src/core/cells/obstacle.cpp src/core/rules/easymode.cpp src/core/rules/standard.cpp -lsfml-graphics -lsfml-window -lsfml-system
+- ./exe_tests
 
 ## 🛠️ Technologies Utilisées
 

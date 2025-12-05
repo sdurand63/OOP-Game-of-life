@@ -67,8 +67,9 @@ int main(){
         }
         
         cout << "Simulation complete!" << endl;
-        delete grid;
+
         delete gridNext;
+
     }
     else {
         // Graphical Mode
@@ -110,7 +111,6 @@ int main(){
             
             gui.renderGrid(window);
         }
-        delete grid;
         delete gridNext;
     }
     

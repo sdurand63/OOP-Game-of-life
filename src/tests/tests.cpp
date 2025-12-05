@@ -59,7 +59,7 @@ int main() {
     cout << "\n----- Tests Grid -----" << endl;
 
     // Tests constructeurs Grid
-    Grid grid0("tests/grid1test.txt");
+    Grid grid0("src/tests/grid1test.txt");
     Grid grid1(4,5);
     grid1.setCellGrid(0, 0, 1);
     grid1.setCellGrid(0, 1, 1);
