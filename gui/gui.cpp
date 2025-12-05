@@ -21,6 +21,10 @@ void GUI::handleEvents() {
                     togglePause();
                     break;
 
+                case Keyboard::Right:
+                    shouldStep = true;  
+                    break;
+
                 case Keyboard::Up:
                     setSpeed(delayBetweenSteps - 0.2f);
                     break;
@@ -35,6 +39,7 @@ void GUI::handleEvents() {
         }
     }
 }
+
 
 void GUI::togglePause() {
     paused = !paused;
@@ -67,7 +72,7 @@ void GUI::initializeGrid(Grid &Grid) {
                 }
             }
             else {
-                if (Grid.getCellGrid(x,y)->getState() == 1) {
+                if (Grid.getCellGrid(y,x)->getState() == 1) {
                     gridDisplay[x][y] = 3; // Obstacle alive
                 } 
                 else {
@@ -101,7 +106,7 @@ void GUI::renderGrid(sf::RenderWindow &window) {
                     window.draw(cell);
                     break;
                 case 3: // Obstacle alive
-                    cell.setFillColor(sf::Color(0, 37, 77)); // Dark blue for alive obstacle
+                    cell.setFillColor(sf::Color(173, 216, 230)); // Dark blue for alive obstacle
                     window.draw(cell);
                     break;
             }
@@ -109,3 +114,7 @@ void GUI::renderGrid(sf::RenderWindow &window) {
     }
     window.display();
 }
+
+bool GUI::stepRequested() const {return shouldStep;}
+
+void GUI::clearFlags() {shouldStep = false;}

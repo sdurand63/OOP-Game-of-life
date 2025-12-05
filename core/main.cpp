@@ -1,6 +1,5 @@
 #include "cell.h"
 #include "grid.h"
-#include "game.h"
 #include "../console/console.h"
 #include "../gui/gui.h"
 #include <SFML/Graphics.hpp>
@@ -10,6 +9,21 @@ using namespace std;
 
 int main(){
     cout << "Bienvenue dans le jeu de la vie !" << endl;
+    
+    // Récupération du fichier
+    string filepath;
+    bool validFile = false;
+    while (!validFile){
+        cout << "Rentrer le chemin du fichier de la grille initiale : ";
+        cin >> filepath;
+        
+        ifstream file(filepath);
+        if (!file){
+            cout << "Erreur : le filepath " << filepath << " est invalide." << endl;
+        } else {
+            validFile = true;
+        }
+    }
     
     // Choix du mode
     cout << "Choisissez le mode d'affichage :" << endl;
@@ -24,19 +38,21 @@ int main(){
         cin >> modeChoice;
     }
     
-    Game game;
     
     if (modeChoice == 1) {
         // Mode Console
+        int iterations;
+        cout << "Entrez le nombre d'iterations : ";
+        cin >> iterations;
         Console console;
-        Grid grid(game.getFilepath());
-        Grid gridNext(grid);
+        Grid* grid = new Grid(filepath);
+        Grid* gridNext = new Grid(*grid);
         
-        for (int i = 0; i < game.getIterations(); i++) {
+        for (int i = 0; i < iterations; i++) {
             cout << "\n=== Iteration " << i << " ===" << endl;
-            console.ShowandSave(grid, "output/grid_");
+            console.ShowandSave(*grid, "output/grid_");
             
-            grid.calculerGrid(&gridNext);
+            grid->calculerGrid(gridNext);
             grid = gridNext;
             
             // Pause pour voir l'affichage
@@ -46,31 +62,51 @@ int main(){
         }
         
         cout << "Simulation terminee !" << endl;
+        delete grid;
+        delete gridNext;
     }
     else {
         // Mode Graphique
-        Grid grid(game.getFilepath());
-        sf::RenderWindow window(sf::VideoMode(grid.getWidth() * 10, grid.getHeight() * 10), "Jeu de la Vie");
+        Grid* grid = new Grid(filepath);
+        Grid* gridNext = new Grid(*grid);
+        sf::RenderWindow window(sf::VideoMode(grid->getWidth() * 10, grid->getHeight() * 10), "Jeu de la Vie");
         
-        GUI gui(10, grid.getWidth(), grid.getHeight(), window, game);
-        gui.initializeGrid(grid);
+        GUI gui(10, grid->getWidth(), grid->getHeight(), window);
+        gui.initializeGrid(*grid);
         
         sf::Clock clock;
+
+        cout << "\n=== Controles ===" << endl;
+        cout << "Espace : Pause/Reprendre" << endl;
+        cout << "Fleche Haut : Accelerer" << endl;
+        cout << "Fleche Bas : Ralentir" << endl;
+        cout << "Fleche droite : Step manuel (quand en pause)" << endl;
+        cout << "Echap : Quitter" << endl;
         
         while (window.isOpen()) {
             gui.handleEvents();
+
+            // Gestion du step manuel
+            if (gui.stepRequested()) {
+                grid->calculerGrid(gridNext);
+                grid = gridNext;
+            
+            gui.initializeGrid(*grid);
+            gui.clearFlags();
+            }
             
             if (!gui.isPaused() && clock.getElapsedTime().asSeconds() >= gui.getDelayBetweenSteps()) {
-                Grid gridNext(grid);
-                grid.calculerGrid(&gridNext);
+                grid->calculerGrid(gridNext);
                 grid = gridNext;
                 
-                gui.initializeGrid(grid);
+                gui.initializeGrid(*grid);
                 clock.restart();
             }
             
             gui.renderGrid(window);
         }
+        delete grid;
+        delete gridNext;
     }
     
     return 0;

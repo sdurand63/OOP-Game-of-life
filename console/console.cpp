@@ -2,7 +2,7 @@
 #include <sys/stat.h>  // Pour créer un dossier
 
 
-void Console::ShowandSave(Grid grid, const std::string& filepath){
+void Console::ShowandSave(Grid& grid, const std::string& filepath){
     // Créer le dossier output s'il n'existe pas
         mkdir("output", 0777);
     

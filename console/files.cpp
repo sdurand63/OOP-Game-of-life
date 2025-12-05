@@ -12,7 +12,7 @@ void Save2file::DefineHour(){
 
 
 
-void Save2file::saveToFile( Grid grid, const std::string& filepath){
+void Save2file::saveToFile( Grid& grid, const std::string& filepath){
     vector<vector<short>> gridasVector;
     int height = grid.getHeight();
     int width = grid.getWidth();

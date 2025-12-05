@@ -130,7 +130,7 @@ Grid::Grid(int h, int w){
 Grid::Grid(Grid& other){
     height = other.getHeight();
     width = other.getWidth();
-    rule = other.getRule()->clone();
+    rule = other.getRule();
     grid = new Cell**[height];
     for (int l = 0; l < height; ++l) {
         grid[l] = new Cell*[width];
@@ -144,41 +144,6 @@ Grid::Grid(Grid& other){
             }
         }
     }
-}
-
-Grid& Grid::operator=(Grid& other){
-    if (this == &other) {
-        return *this;
-    }
-    
-    // Free existing resources
-    for (int l = 0; l < height; ++l) {
-        for (int c = 0; c < width; ++c) {
-            delete grid[l][c];
-        }
-        delete[] grid[l];
-    }
-    delete[] grid;
-    delete rule;
-    
-    // Copy from other
-    height = other.getHeight();
-    width = other.getWidth();
-    rule = other.getRule()->clone();
-    grid = new Cell**[height];
-    for (int l = 0; l < height; ++l) {
-        grid[l] = new Cell*[width];
-        for (int c = 0; c < width; ++c) {
-            Cell* otherCell = other.getCellGrid(l, c);
-            if (otherCell->isObstacle()){
-                grid[l][c] = new Obstacle(otherCell->getState());
-            }
-            else {
-                grid[l][c] = new NormalCell(otherCell->getState());
-            }
-        }
-    }
-    return *this;
 }
 
 Grid::~Grid(){
@@ -251,9 +216,6 @@ void Grid::calculerGrid(Grid* grid2){
                 state = getCellGrid(line,col)->getState();
                 if (rule->applyRule(cpt, state)){
                     grid2->setCellGrid(line,col, !state);
-                }
-                else {
-                    continue;
                 }
             }
         }
