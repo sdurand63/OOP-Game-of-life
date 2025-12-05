@@ -1,8 +1,5 @@
 ```mermaid
 classDiagram
-    Cell <|-- NormalCell
-    Cell <|-- Obstacle
-    Grid o-- Cell
 
     class Cell{
         # cellState : bool
@@ -15,22 +12,37 @@ classDiagram
     }
 
     class NormalCell{
-        + NormalCell()
+        + NormalCell(bool)
         + isObstacle() bool
     }
 
     class Obstacle{
-        + Obstacle()
+        + Obstacle(bool)
         + isObstacle() bool
     }
 
     class Grid{
         - height : int
         - width : int 
-        - grid : Cell***
+        - grid : Cell***‎ 
+        - rule : Rule*‎ 
 
         + Grid(string)
-        + Grid(Grid)
+        + Grid(int, int)
+        + Grid(&Grid)
+        + ~Grid()
+
+
+        + getGrid() Cell***‎ 
+        + getCellGrid(int, int) Cell*‎ 
+        + setGrid(Cell***‎ ) void
+        + setCellGrid(int, int, int) void
+        + getHeight() int
+        + getWidth() int
+        + getRule() Rule*‎ 
+        + calculerGrid(Grid) void
+    }
+
 
         + getGrid() Cell***
         + getCellGrid(int, int) Cell*
