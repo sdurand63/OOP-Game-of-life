@@ -53,9 +53,7 @@ int main(){
             console.ShowandSave(*grid, "output/grid_");
             
             grid->calculerGrid(gridNext);
-            Grid* temp = grid;
             grid = gridNext;
-            gridNext = temp;
             
             // Pause pour voir l'affichage
             cout << "Appuyez sur Entree pour continuer..." << endl;
@@ -91,9 +89,7 @@ int main(){
             // Gestion du step manuel
             if (gui.stepRequested()) {
                 grid->calculerGrid(gridNext);
-                Grid* temp = grid;
                 grid = gridNext;
-                gridNext = temp;
             
             gui.initializeGrid(*grid);
             gui.clearFlags();
@@ -101,9 +97,7 @@ int main(){
             
             if (!gui.isPaused() && clock.getElapsedTime().asSeconds() >= gui.getDelayBetweenSteps()) {
                 grid->calculerGrid(gridNext);
-                Grid* temp = grid;
                 grid = gridNext;
-                gridNext = temp;
                 
                 gui.initializeGrid(*grid);
                 clock.restart();

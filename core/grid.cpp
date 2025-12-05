@@ -217,9 +217,6 @@ void Grid::calculerGrid(Grid* grid2){
                 if (rule->applyRule(cpt, state)){
                     grid2->setCellGrid(line,col, !state);
                 }
-                else {
-                    continue;
-                }
             }
         }
     }
