@@ -24,6 +24,12 @@ public:
     NormalCell();
 
     /**
+     * @brief Constructs a NormalCell with an initial state
+     * @param s_i Initial state (true = alive, false = dead)
+     */
+    NormalCell(bool s_i);
+
+    /**
      * @brief Identifies this cell as a normal cell (not an obstacle)
      * @return Always returns false
      */

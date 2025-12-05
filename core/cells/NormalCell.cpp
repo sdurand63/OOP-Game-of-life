@@ -14,6 +14,12 @@
 NormalCell::NormalCell() : Cell() {}
 
 /**
+ * @brief Constructs a NormalCell with an initial state
+ * @param s_i Initial state (true = alive, false = dead)
+ */
+NormalCell::NormalCell(bool s_i) : Cell(s_i) {}
+
+/**
  * @brief Identifies this cell as a normal cell
  * @return false - this is not an obstacle
  */

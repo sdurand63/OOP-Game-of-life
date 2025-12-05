@@ -7,7 +7,9 @@
  * - Graphical mode: SFML-based visual display
  */
 
-#include "cell.h"
+#include "cells/cell.h"
+#include "cells/NormalCell.h"
+#include "cells/obstacle.h"
 #include "grid.h"
 #include "../console/console.h"
 #include "../gui/gui.h"

@@ -8,8 +8,12 @@
 
 #include "tests.h"
 #include "../core/grid.h"
-#include "../core/cell.h"
-#include "../core/rule.h"
+#include "../core/cells/cell.h"
+#include "../core/cells/NormalCell.h"
+#include "../core/cells/obstacle.h"
+#include "../core/rules/rule.h"
+#include "../core/rules/standard.h"
+#include "../core/rules/easymode.h"
 #include <iostream>
 using namespace std;
 

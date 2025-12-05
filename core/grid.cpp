@@ -7,9 +7,13 @@
 #include <vector>
 #include <iostream>
 using namespace std;
-#include "cell.h"
+#include "cells/cell.h"
+#include "cells/NormalCell.h"
+#include "cells/obstacle.h"
 #include "grid.h"
-#include "rule.h"
+#include "rules/rule.h"
+#include "rules/standard.h"
+#include "rules/easymode.h"
 
 /**
  * @brief Constructs a Grid from a configuration file

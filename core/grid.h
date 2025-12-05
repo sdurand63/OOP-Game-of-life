@@ -8,8 +8,12 @@
  */
 
 #pragma once
-#include "cell.h"
-#include "rule.h"
+#include "cells/cell.h"
+#include "cells/NormalCell.h"
+#include "cells/obstacle.h"
+#include "rules/rule.h"
+#include "rules/standard.h"
+#include "rules/easymode.h"
 #include <string>
 using namespace std;
 
