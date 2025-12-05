@@ -1,20 +1,9 @@
-/**
- * @file easymode.cpp
- * @brief Implementation of the EasyMode rule class
- */
-
+//Implementation of the EasyMode rule class
 #include "easymode.h"
 
-/**
- * @brief Applies the EasyMode rule
- * 
- * For alive cells: survives with 2-5 neighbors
- * For dead cells: born if exactly 3 neighbors
- * 
- * @param cpt Number of alive neighbors
- * @param state Current cell state
- * @return true if cell should change state
- */
+
+//Applies the EasyMode rule
+//Alive: survives with 2-5 neighbors, Dead: born if 3 neighbors
 bool EasyMode::applyRule(int cpt, bool state) {
     if(state){
         // Alive cell: survives with 2-5 neighbors
@@ -26,18 +15,12 @@ bool EasyMode::applyRule(int cpt, bool state) {
     }
 }
 
-/**
- * @brief Gets the rule name
- * @return "EasyMode"
- */
+//Returns "EasyMode"
 string EasyMode::getRuleName() {
     return "EasyMode";
 }
 
-/**
- * @brief Gets the rule notation
- * @return "B3S2345" (Birth with 3, Survival with 2-5)
- */
+//Returns "B3S2345"
 string EasyMode::getDescription() {
     return "B3S2345";
 }
