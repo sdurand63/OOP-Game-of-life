@@ -4,7 +4,7 @@ flowchart TD
     Welcome --> AskFile{Fichier valide ?}
     AskFile -->|Non| ErrorFile[Afficher erreur fichier]
     ErrorFile --> AskFile
-    AskFile -->|Oui| AskMode[Demander choix mode affichage]
+    AskFile -->|Oui| AskMode[Demander choix mode <br/> affichage]
     
     AskMode --> ValidateMode{Mode valide<br/>1 ou 2 ?}
     ValidateMode -->|Non| ErrorMode[Afficher erreur choix]
@@ -15,8 +15,8 @@ flowchart TD
     ModeConsole --> AskIter[Demander nombre itérations]
     AskIter --> CreateGridC[Créer grid et gridNext]
     CreateGridC --> LoopConsole{i < iterations ?}
-    LoopConsole -->|Oui| ShowSave[Afficher et sauvegarder grille]
-    ShowSave --> CalcC[Calculer prochaine génération]
+    LoopConsole -->|Oui| ShowSave[Afficher et <br/> sauvegarder grille]
+    ShowSave --> CalcC[Calculer prochaine <br/> génération]
     CalcC --> SwapC[Échanger grid et gridNext]
     SwapC --> PauseC[Attendre touche Entrée]
     PauseC --> IncrC[i++]
