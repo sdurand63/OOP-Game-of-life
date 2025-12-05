@@ -44,82 +44,21 @@ classDiagram
     }
 
 
-    class Rule{
-        + virtual applyRule(int, bool) bool
-        + virtual getRuleName() string
-        + virtual getDescription() string
+        + getGrid() Cell***
+        + getCellGrid(int, int) Cell*
+        + setGrid(Cell***) void
+        + setCellGrid(int, int, bool) void
+        + calculerGrid(Grid)
     }
 
-    class Standard{
-        + applyRule(int, bool)
-        + getName() string
-        + getDescription() string
+    class Game{
+        - filepath : string
+        - iterations : int
+
+        + Game()
+        + getIterations() int
+        + getFilepath() string
+        + run() void
     }
-
-    class EasyMode{
-        + applyRule(int, bool)        
-        + getName() string
-        + getDescription() string
-    }
-
-    class Save2File{
-        - numberOfGenerations : int
-        - hour : string
-
-        + Save2File
-        + saveToFile(Grid&, const string&) void
-        + DefineHour() void
-    }
-
-    class Console{
-        - saver : Save2File
-
-        + ShowandSave(Grid&, const string&)
-    }
-
-    class GUI {
-        - cellSize : int
-        - gridWidth : int
-        - gridHeight : int
-        - gridDisplay : vector~vector~int~~
-        - window : RenderWindow&
-        - paused : bool
-        - delayBetweenSteps : float
-        - shouldStep : bool
-        
-        + GUI(int, int, int, RenderWindow&)
-        + initializeGrid(Grid&) void
-        + renderGrid(RenderWindow&) void
-        + handleEvents() void
-        + togglePause() void
-        + setSpeed(float) void
-        + isPaused() bool
-        + getDelayBetweenSteps() float
-        + stepRequested() bool
-        + clearFlag() void
-    }
-
-    class Tests~T~ {
-        - tests_reussis : int$
-        - tests_rates : int$
-        + printResult(bool, string) void$
-        + ASSERT_EQ(T, T, string) void$
-        + compareGrid(Grid&, Grid&) bool$
-    }
-    
-    
-
-    Cell <|-- NormalCell
-    Cell <|-- Obstacle
-    Rule <|-- Standard
-    Rule <|-- EasyMode
-    Grid o-- Cell
-    Grid o-- Rule
-    Console o-- Save2File
-    Console <-- Grid
-    Save2File <-- Grid
-    GUI <-- Grid
-    Tests <-- Grid
-    Tests <-- Cell
 
 ```

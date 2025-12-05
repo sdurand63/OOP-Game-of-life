@@ -40,3 +40,9 @@
 # debug information files
 *.dwo
 *.json
+
+*.code-workspace
+#grilles temporaires
+grid_*.txt
+output/
+_codeql_detected_source_root
