@@ -56,4 +56,6 @@ class Save2file {
          * in the format: YYYYMMDD_HHMMSS
          */
         void DefineHour();
+
+        std::string getHour();
 };

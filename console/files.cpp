@@ -88,3 +88,5 @@ void Save2file::saveToFile( Grid& grid, const std::string& filepath){
     // Increment generation counter for next save
     numberOfGenerations++;
 }
+
+string Save2file::getHour(){ return hour;}
