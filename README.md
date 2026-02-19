@@ -1,5 +1,5 @@
-# Jeu de la Vie - POO
-
+# Jeu de la Vie - POO  
+This project is for educational purposes only.  
 Ce projet C++ est une implémentation du Jeu de la Vie en C++.  
 Il contient un support pour l'affichage console et graphique (SFML).  
 
